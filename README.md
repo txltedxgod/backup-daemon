@@ -1,5 +1,7 @@
 # backup-daemon
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Automated database backup daemon with **AES-256-GCM encryption**, Gzip compression, S3/MinIO cloud upload, and retention pruning in **Python**.
 
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python)](https://python.org)
