@@ -2,20 +2,33 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-Automated encrypted database backup daemon with S3/MinIO upload and retention management
+Scheduled backup daemon and CLI in **Python** that dumps PostgreSQL (`pg_dump`) and SQLite databases, compresses archives with gzip, encrypts them with AES-GCM (`cryptography`), uploads to S3/MinIO (`boto3`), and enforces retention.
 
-## Швидкий старт
+---
 
-```bash
-docker build -t backup-daemon .
-docker run --rm backup-daemon
-```
+## Quick Start
 
 ```bash
 pip install -r requirements.txt
-pytest
+pip install -e .
+python -m backup_daemon.main --config=config.example.yaml --once
 ```
 
-## Ліцензія
+### Docker
+
+```bash
+docker build -t backup-daemon .
+docker run --rm -v $(pwd)/config.example.yaml:/etc/backup-daemon/config.yaml backup-daemon
+```
+
+## Testing & Linting
+
+```bash
+pip install -r requirements.txt pytest ruff
+ruff check backup_daemon tests
+pytest -v
+```
+
+## License
 
 [MIT](LICENSE)

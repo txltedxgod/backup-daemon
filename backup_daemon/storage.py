@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import boto3
@@ -35,11 +35,11 @@ class S3Storage:
         if "Contents" not in resp:
             return
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         for obj in resp["Contents"]:
             last_modified = obj["LastModified"]
             if last_modified.tzinfo is None:
-                last_modified = last_modified.replace(tzinfo=timezone.utc)
+                last_modified = last_modified.replace(tzinfo=UTC)
             age_days = (now - last_modified).days
             if age_days > max_age_days:
                 self.client.delete_object(Bucket=self.bucket, Key=obj["Key"])

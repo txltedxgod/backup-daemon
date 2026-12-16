@@ -2,16 +2,15 @@ import gzip
 import os
 import sqlite3
 import types
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
-from click.testing import CliRunner
-from cryptography.exceptions import InvalidTag
-
 from backup_daemon import main as main_mod
 from backup_daemon.crypto import compress_file, decrypt_file, encrypt_file
 from backup_daemon.dumpers import dump_postgres, dump_sqlite
 from backup_daemon.storage import S3Storage
+from click.testing import CliRunner
+from cryptography.exceptions import InvalidTag
 
 
 def test_compress_encrypt_decrypt_roundtrip(tmp_path):
@@ -103,8 +102,8 @@ def test_s3_retention_and_run_backup_job_honors_custom_prefixes(tmp_path, monkey
     conn.commit()
     conn.close()
 
-    old_ts = datetime.now(timezone.utc) - timedelta(days=45)
-    fresh_ts = datetime.now(timezone.utc) - timedelta(days=2)
+    old_ts = datetime.now(UTC) - timedelta(days=45)
+    fresh_ts = datetime.now(UTC) - timedelta(days=2)
 
     class FakeS3Client:
         def __init__(self):
