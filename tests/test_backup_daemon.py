@@ -5,12 +5,13 @@ import types
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from click.testing import CliRunner
+from cryptography.exceptions import InvalidTag
+
 from backup_daemon import main as main_mod
 from backup_daemon.crypto import compress_file, decrypt_file, encrypt_file
 from backup_daemon.dumpers import dump_postgres, dump_sqlite
 from backup_daemon.storage import S3Storage
-from click.testing import CliRunner
-from cryptography.exceptions import InvalidTag
 
 
 def test_compress_encrypt_decrypt_roundtrip(tmp_path):
